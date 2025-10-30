@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Requests</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<h1>Application Requests</h1>
+
+<h2>Create Request</h2>
+<form th:action="@{/requests}" method="post" th:object="${newRequest}">
+    <label>Name: <input type="text" th:field="*{userName}" required></label><br>
+    <label>Phone: <input type="text" th:field="*{phone}" required></label><br>
+    <label>Comment: <input type="text" th:field="*{commentary}"></label><br>
+    <label>Course:
+        <select name="courseId" required>
+            <option th:each="c : ${courses}" th:value="${c.id}"
+                    th:text="${c.name + ' — ' + c.price + '₸'}"></option>
+        </select>
+    </label><br>
+    <button type="submit">Add</button>
+</form>
+
+<h2>All Requests</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th><th>User</th><th>Phone</th><th>Course</th><th>Handled</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${requests}">
+        <td th:text="${r.id}"></td>
+        <td th:text="${r.userName}"></td>
+        <td th:text="${r.phone}"></td>
+        <td th:text="${r.course != null ? r.course.name : '—'}"></td>
+        <td th:text="${r.handled ? 'Yes' : 'No'}"></td>
+        <td>
+            <a th:if="${!r.handled}" th:href="@{|/requests/${r.id}/process|}">Process</a>
+            <a th:href="@{|/requests/${r.id}/details|}">Details</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p>
+    <a href="/courses">Manage Courses</a> |
+    <a href="/operators">Manage Operators</a>
+</p>
+</body>
+</html>

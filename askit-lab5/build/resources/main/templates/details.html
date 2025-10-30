@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Details</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<h1>Request #[[${req.id}]]</h1>
+<p><b>User:</b> [[${req.userName}]]</p>
+<p><b>Phone:</b> [[${req.phone}]]</p>
+<p><b>Course:</b> [[${req.course.name}]] — [[${req.course.price}]]₸</p>
+<p><b>Handled:</b> [[${req.handled} ? 'Yes' : 'No']]</p>
+
+<h3>Assigned Operators</h3>
+<ul>
+    <li th:each="op : ${req.operators}">
+        <span th:text="${op.name + ' ' + op.surname + ' — ' + op.department}"></span>
+        <form th:action="@{|/requests/${req.id}/operators/${op.id}/remove|}" method="post" style="display:inline">
+            <button type="submit">Remove</button>
+        </form>
+    </li>
+</ul>
+
+<p><a href="/requests">Back</a></p>
+</body>
+</html>

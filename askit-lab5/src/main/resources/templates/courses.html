@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<h1>Courses</h1>
+
+<form th:action="@{/courses}" method="post" th:object="${course}">
+    <input type="text" th:field="*{name}" placeholder="Name" required>
+    <input type="text" th:field="*{description}" placeholder="Description" required>
+    <input type="number" th:field="*{price}" placeholder="Price" required>
+    <button type="submit">Add</button>
+</form>
+
+<table>
+    <thead><tr><th>ID</th><th>Name</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+    <tr th:each="c : ${courses}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.price}"></td>
+        <td>
+            <form th:action="@{|/courses/${c.id}/delete|}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/requests">Back to Requests</a></p>
+</body>
+</html>

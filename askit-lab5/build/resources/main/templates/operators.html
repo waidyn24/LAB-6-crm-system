@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Operators</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<h1>Operators</h1>
+
+<form th:action="@{/operators}" method="post" th:object="${operator}">
+    <input type="text" th:field="*{name}" placeholder="Name" required>
+    <input type="text" th:field="*{surname}" placeholder="Surname" required>
+    <input type="text" th:field="*{department}" placeholder="Department" required>
+    <button type="submit">Add</button>
+</form>
+
+<table>
+    <thead><tr><th>ID</th><th>Name</th><th>Department</th><th></th></tr></thead>
+    <tbody>
+    <tr th:each="o : ${operators}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.name + ' ' + o.surname}"></td>
+        <td th:text="${o.department}"></td>
+        <td>
+            <form th:action="@{|/operators/${o.id}/delete|}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/requests">Back to Requests</a></p>
+</body>
+</html>

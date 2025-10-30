@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Operators</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<h1>Process Request #[[${req.id}]]</h1>
+<p><b>User:</b> [[${req.userName}]] | <b>Course:</b> [[${req.course.name}]]</p>
+
+<form th:action="@{|/requests/${req.id}/assign|}" method="post">
+    <p>Select operators:</p>
+    <div th:each="op : ${operators}">
+        <label>
+            <input type="checkbox" name="operatorIds" th:value="${op.id}">
+            <span th:text="${op.name + ' ' + op.surname + ' (' + op.department + ')'}"></span>
+        </label>
+    </div>
+    <button type="submit">Assign</button>
+    <a href="/requests">Cancel</a>
+</form>
+</body>
+</html>
